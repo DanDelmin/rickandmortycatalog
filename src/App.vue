@@ -153,15 +153,15 @@ body {
   background: #0b1020;
   color: #e6e9ef;
   margin: 0;
-  padding: 2rem;
+  padding: 0 1rem;
 }
 
 .header {
   position: sticky;
   top: 0;
   background: #0b1020;
-  padding: 0 0 10px 0;
-  box-shadow: #0b1020 0px 15px 10px;
+  padding: 1rem 0 10px 0;
+  box-shadow: #0b1020 0 15px 10px;
 }
 
 .container {

@@ -101,4 +101,10 @@ const statusClass = computed(() => {
 .button:hover {
   background: #1b2144;
 }
+
+@media (max-width: 500px) {
+  .card {
+    max-width: 100%;
+  }
+}
 </style>

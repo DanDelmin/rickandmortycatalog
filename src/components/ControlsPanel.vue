@@ -126,4 +126,10 @@ const emit = defineEmits([
 .toolbar > .button {
   flex: 1 1 200px;
 }
+
+@media (max-width: 500px) {
+  .toolbar > .row {
+    flex-wrap: wrap;
+  }
+}
 </style>
