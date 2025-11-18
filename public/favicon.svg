@@ -1,0 +1,126 @@
+<svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="64"
+        height="64"
+        viewBox="0 0 64 64"
+>
+    <defs>
+        <!-- Неоновый градиент портала -->
+        <radialGradient id="portalGradient" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#6BFFBF" />
+            <stop offset="40%" stop-color="#27E38A" />
+            <stop offset="75%" stop-color="#0FC370" />
+            <stop offset="100%" stop-color="#08A85F" />
+        </radialGradient>
+
+        <!-- Лёгкое свечение -->
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="2.5" result="blur" />
+            <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="blur" />
+            </feMerge>
+        </filter>
+
+        <!-- Тёмный фон, чтобы было читабельно на любом табе -->
+        <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#050816" />
+            <stop offset="100%" stop-color="#050B13" />
+        </linearGradient>
+    </defs>
+
+    <!-- Фон -->
+    <rect width="64" height="64" rx="16" ry="16" fill="url(#bgGradient)" />
+
+    <!-- Свечение портала -->
+    <circle
+            cx="32"
+            cy="32"
+            r="20"
+            fill="none"
+            stroke="#38FF9B"
+            stroke-width="4"
+            opacity="0.55"
+            filter="url(#glow)"
+    />
+
+    <!-- Сам портал -->
+    <circle
+            cx="32"
+            cy="32"
+            r="18"
+            fill="url(#portalGradient)"
+    />
+
+    <!-- Неровные волны портала (slime-эффект) -->
+    <path
+            d="M15 32
+       C16 24, 22 18, 32 17
+       C41 18, 47 22, 49 30
+       C50 35, 48 40, 44 43
+       C39 47, 32 48, 26 46
+       C20 44, 16 39, 15 32Z"
+            fill="none"
+            stroke="#E9FFF6"
+            stroke-width="1.5"
+            opacity="0.65"
+    />
+    <path
+            d="M19 32
+       C20 26, 25 22, 32 21
+       C38 22, 43 25, 45 30
+       C46 34, 44 38, 40 40
+       C36 42, 31 42, 27 40
+       C23 38, 20 36, 19 32Z"
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="1"
+            opacity="0.8"
+    />
+
+    <!-- Минималистичные силуэты Rick & Morty (RM) -->
+    <!-- Morty: маленький круг -->
+    <circle
+            cx="26"
+            cy="32"
+            r="5"
+            fill="#0B1020"
+            stroke="#FFFFFF"
+            stroke-width="1.5"
+    />
+
+    <!-- Rick: голова побольше -->
+    <circle
+            cx="38"
+            cy="30"
+            r="6"
+            fill="#0B1020"
+            stroke="#FFFFFF"
+            stroke-width="1.5"
+    />
+
+    <!-- Волосы Rick (спайки) -->
+    <path
+            d="M33 24
+       L35 21
+       L37 24
+       L40 20
+       L41 24
+       L44 21
+       L45 25"
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="1.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+    />
+
+    <!-- Маленький акцентный блик на портале -->
+    <circle
+            cx="40"
+            cy="24"
+            r="2"
+            fill="#FFFFFF"
+            opacity="0.9"
+    />
+</svg>

@@ -1,0 +1,33 @@
+# ⚙️ Современный формат Docker Compose (без version)
+
+services:
+  # === 🟢 PROD-ПРОФИЛЬ ===
+  vue-spa:
+    # Указываем профиль
+    profiles: ["prod"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: rickandmortycatalog:${VERSION}
+    container_name: vue-spa
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    # 📝 Этот сервис соберёт образ из твоего Dockerfile и запустит Nginx с готовой сборкой
+
+  # === 🔵 DEV-ПРОФИЛЬ ===
+  vue-dev:
+    profiles: ["dev"]
+    image: node:22-alpine
+    container_name: vue-dev
+    working_dir: /app
+    volumes:
+      - .:/app               # монтируем локальный код в контейнер
+    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0 --port 5173 --strictPort"
+    ports:
+      - "5173:5173"          # Vite dev server
+    environment:
+      - NODE_ENV=development
+      - CHOKIDAR_USEPOLLING=true
+    # 📝 Этот сервис поднимает Vite сервер с live reload, без пересборки Docker-образа
+
